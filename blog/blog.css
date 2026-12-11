@@ -59,9 +59,19 @@ h1,h2,h3,p{margin-top:0}
 .prose h2{font-size:clamp(26px,2.6vw,36px);line-height:1.2;letter-spacing:-.045em;color:var(--ink);margin:70px 0 21px}
 .prose h2:first-child{margin-top:0}
 .prose strong{font-weight:700;color:var(--ink)}
+.prose a{text-decoration:underline;text-underline-offset:4px}
+.prose a:hover{color:var(--orange)}
 .prose ul{padding-left:24px;margin:4px 0 28px}
 .prose li{padding-left:5px;margin:0 0 13px}
 .prose li::marker{color:var(--orange)}
+.decision-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.55;margin:12px 0 28px}
+.decision-table caption{text-align:left;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.decision-table th,.decision-table td{border-bottom:1px solid var(--line);padding:15px 14px 15px 0;text-align:left;vertical-align:top}
+.decision-table thead th{border-top:2px solid var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.decision-table th:first-child{width:32%}
+.decision-table tbody th{color:var(--ink)}
+.prose blockquote{border-left:3px solid var(--orange);background:#eeebe6;padding:19px 23px;margin:6px 0 27px;font-size:16px;line-height:1.65}
+.prose .calculation-total{font-size:20px;font-weight:700;color:var(--ink);margin-top:5px}
 .article-cta{background:#e9e6da;border-top:1px solid #d7d2c4;padding-block:clamp(65px,7vw,110px)}
 .article-cta-inner{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,7vw,100px);align-items:end}
 .article-cta .small-label{color:#8f523b}
