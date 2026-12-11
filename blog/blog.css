@@ -64,6 +64,16 @@ h1,h2,h3,p{margin-top:0}
 .prose ul{padding-left:24px;margin:4px 0 28px}
 .prose li{padding-left:5px;margin:0 0 13px}
 .prose li::marker{color:var(--orange)}
+.article-steps{padding-left:25px;margin:4px 0 30px}
+.article-steps>li{padding-left:5px;margin-bottom:36px}
+.article-steps>li::marker{color:var(--orange);font-weight:700}
+.product-figure{margin:20px 0 34px}
+.product-figure img,.product-figure video{width:100%;height:auto;border:1px solid var(--line);background:#eeebe6}
+.product-card img{width:min(100%,560px)}
+.product-form img{width:min(100%,398px)}
+.product-mobile img{width:min(100%,390px)}
+.product-figure figcaption{font-size:13px;line-height:1.5;color:#68696a;margin-top:9px}
+.demo-clip video{aspect-ratio:16/9;object-fit:contain}
 .decision-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.55;margin:12px 0 28px}
 .decision-table caption{text-align:left;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px}
 .decision-table th,.decision-table td{border-bottom:1px solid var(--line);padding:15px 14px 15px 0;text-align:left;vertical-align:top}
