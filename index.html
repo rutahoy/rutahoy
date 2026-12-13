@@ -1,514 +1,234 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f2">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="Organizá tus repartos en minutos con RutaHoy. Armá rutas, enviá pedidos al celular de tus repartidores y seguí cada entrega desde un solo lugar.">
-  <title>RutaHoy — Gestión de repartos para flotas propias</title>
-  <link rel="canonical" href="https://rutahoy.com/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RutaHoy">
-  <meta property="og:title" content="RutaHoy — Gestión de repartos para flotas propias">
-  <meta property="og:description" content="Armá rutas, enviá pedidos al celular de tus repartidores y seguí cada entrega desde un solo lugar.">
-  <meta property="og:url" content="https://rutahoy.com/">
-  <style>
-    :root{
-      --paper:#f7f6f2;--white:#fffefa;--ink:#1c1e20;--graphite:#222427;
-      --graphite-2:#303236;--muted:#68696a;--line:#d9d8d3;--warm:#eeebe6;
-      --orange:#be643f;--dark:#1b1d20;--soft:#eae9e5;
-      --pad:clamp(22px,5vw,88px);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-    img{display:block;max-width:100%}
-    button,input,textarea{font:inherit}
-    a{color:inherit;text-decoration:none}
-    button{cursor:pointer}
-    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #cf805f;outline-offset:4px}
-    .wrap{width:min(100%,1600px);margin-inline:auto;padding-inline:var(--pad)}
-    .small-label{font-size:11px;line-height:1.45;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .muted{color:var(--muted)}
-    .site-header{position:sticky;top:0;z-index:30;background:rgba(247,246,241,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-    .header-inner{min-height:78px;display:flex;align-items:center;gap:40px}
-    .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-size:22px;font-weight:800;letter-spacing:-.06em;line-height:1}
-    .brand-mark{width:34px;height:34px;background:var(--graphite);color:white;display:grid;place-items:center;border-radius:3px}
-    .brand-mark svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-    .brand b{font-weight:800;color:var(--orange)}
-    .nav{display:flex;align-items:center;gap:30px;margin-left:auto;font-size:13px;font-weight:600}
-    .nav a:not(.header-cta){padding:8px 0;transition:color .15s}
-    .nav a:not(.header-cta):hover{color:var(--orange)}
-    .header-cta{border:1px solid var(--ink);padding:10px 17px;display:inline-flex;align-items:center;gap:20px;white-space:nowrap;transition:background .15s,color .15s}
-    .header-cta:hover{background:var(--ink);color:white}
-    .menu-btn{display:none;margin-left:auto;border:1px solid var(--line);width:42px;height:42px;background:transparent;border-radius:2px;align-items:center;justify-content:center;color:var(--ink)}
-    .menu-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-    .hero{padding-top:clamp(54px,6.7vw,108px);padding-bottom:clamp(60px,8vw,118px);overflow:hidden}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(30px,4.3vw,84px)}
-    .hero-copy{padding-bottom:clamp(18px,4vw,60px);min-width:0}
-    .hero-kicker{display:flex;gap:13px;align-items:center;margin-bottom:29px;color:#616265}
-    .hero-kicker::before{content:"";display:block;height:2px;width:32px;background:var(--orange)}
-    h1,h2,h3,p{margin-top:0}
-    h1{font-size:clamp(43px,4.7vw,78px);letter-spacing:-.067em;line-height:1.045;font-weight:700;margin-bottom:27px;max-width:740px}
-    .hero-sub{font-size:clamp(16px,1.2vw,19px);line-height:1.65;color:#595b60;max-width:490px;margin-bottom:32px}
-    .solid-link{display:inline-flex;align-items:center;gap:34px;background:var(--graphite);color:white;padding:15px 18px 15px 21px;font-size:13px;font-weight:700;min-height:52px;transition:background .18s}
-    .solid-link:hover{background:#34363a}
-    .solid-link .arr{font-size:23px;font-weight:400;line-height:1}
-    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-    .hero-actions .solid-link{border:0}
-    .hero-secondary{min-height:52px;display:inline-flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);padding:14px 18px;font-size:13px;font-weight:700;transition:border-color .18s,background .18s}
-    .hero-secondary:hover{border-color:var(--graphite);background:#eeece7}
-    .hero-secondary.mobile-only{display:none}
-    .hero-foot{margin-top:29px;color:#818185;font-size:12px}
-    .hero-visual{min-width:0}
-    .hero-video{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#e9edfb;box-shadow:0 20px 42px #1e243020}
-    .hero-video picture,.hero-video video{position:absolute;inset:0;width:100%;height:100%}
-    .hero-video picture img,.hero-video video{display:block;width:100%;height:100%;object-fit:contain}
-    .hero-video video{opacity:0}
-    .hero-video.has-frame video{opacity:1}
-    .hero-video-control{position:absolute;z-index:2;right:14px;bottom:14px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:#1b2339e8;color:#fff;box-shadow:0 2px 8px #0003}
-    .hero-video-control[hidden]{display:none}
-    .hero-video-control:hover{background:#303b5e}
-    .hero-video-control svg{width:19px;height:19px;fill:currentColor}
-    .hero-video-control .icon-pause,.hero-video-control.is-playing .icon-play{display:none}
-    .hero-video-control.is-playing .icon-pause{display:block}
-    .video-caption{margin:11px 0 0;color:#75767a;font-size:11px}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .fine-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .fine-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:81px}
-    .fine-inner span{font-size:12px;font-weight:700;line-height:1.45;color:#707175}
-    .fine-inner span+span{border-left:1px solid var(--line);padding-left:clamp(16px,3vw,55px)}
-    .intro{padding-top:clamp(90px,9vw,145px);padding-bottom:42px}
-    .intro-grid{display:grid;grid-template-columns:1fr 1.5fr;column-gap:10%;align-items:start}
-    .section-aside{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#7a7b7d;padding-top:7px}
-    .intro h2{font-size:clamp(30px,3.7vw,58px);line-height:1.13;letter-spacing:-.055em;font-weight:700;max-width:795px;margin:0}
-    .intro-lead{max-width:570px;font-size:16px;color:#636569;margin:28px 0 0;line-height:1.7}
-    .workflow{padding-bottom:clamp(92px,9vw,160px)}
-    .work-row{border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:clamp(20px,4vw,80px);align-items:start}
-    .work-row:last-child{border-bottom:1px solid var(--line)}
-    .work-row .phase{color:#a34f31;font-size:12px;font-weight:700;letter-spacing:.02em}
-    .work-row h3{font-size:clamp(22px,2vw,29px);line-height:1.2;letter-spacing:-.04em;font-weight:700;margin:0;max-width:400px}
-    .work-row p{color:#6b6d70;font-size:14px;line-height:1.65;margin:0;max-width:450px}
-    .product-admin{background:var(--dark);color:#f4f3f0;padding-block:clamp(80px,8.5vw,138px)}
-    .product-grid{display:grid;grid-template-columns:.75fr 1.5fr;gap:clamp(35px,7vw,115px);align-items:center}
-    .product-admin .small-label{color:#aaaeb3}
-    .product-admin h2{font-size:clamp(34px,4vw,63px);line-height:1.08;letter-spacing:-.06em;margin:20px 0 24px;max-width:450px}
-    .product-admin p{color:#bfc1c5;font-size:16px;line-height:1.7;max-width:430px;margin-bottom:30px}
-    .product-admin .keyword-list{display:flex;flex-direction:column;border-top:1px solid #4c4f54;color:#dee0e3;max-width:390px}
-    .keyword-list span{padding:13px 0;border-bottom:1px solid #4c4f54;font-size:13px}
-    .product-shot{position:relative;background:#fff;border:1px solid #8c8f94;box-shadow:22px 24px 0 #383b3f;overflow:hidden;display:block;padding:0;width:100%;text-align:left;cursor:zoom-in}
-    .product-shot img{display:block;width:100%;height:auto}
-    .shot-label{display:block;position:absolute;bottom:12px;right:12px;background:#fdfcf8;border:1px solid #d9d8d3;color:#323437;padding:9px 11px;font-size:10px;font-weight:700;box-shadow:0 3px 10px #0002}
-    .product-mobile{padding-top:clamp(93px,10vw,160px);padding-bottom:clamp(80px,10vw,150px);overflow:hidden}
-    .mobile-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,9vw,155px);align-items:center}
-    .mobile-stage{min-height:640px;position:relative;display:flex;align-items:center;justify-content:center;background:#eae9e7;border:1px solid #d9d9d6}
-    .mobile-stage::before,.mobile-stage::after{content:"";position:absolute;width:1px;height:100%;background:#d7d7d4;top:0}
-    .mobile-stage::before{left:29%}.mobile-stage::after{right:29%}
-    .route-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-    .mobile-shot{width:min(307px,63%);margin:35px 0;position:relative;z-index:2;border:7px solid #222427;border-radius:28px;box-shadow:20px 25px 45px #12131530;background:white;overflow:hidden;cursor:zoom-in;padding:0}
-    .mobile-shot img{width:100%;height:auto;display:block;aspect-ratio:390/844;object-fit:contain}
-    .mobile-side-label{position:absolute;left:22px;bottom:20px;font-size:11px;color:#737479;letter-spacing:.04em}
-    .mobile-copy{padding-bottom:40px}
-    .mobile-copy .small-label{color:var(--orange)}
-    .mobile-copy h2{font-size:clamp(36px,4.3vw,65px);letter-spacing:-.065em;line-height:1.07;max-width:580px;margin:22px 0 26px}
-    .mobile-copy>p{color:#616368;font-size:17px;line-height:1.68;max-width:495px;margin-bottom:31px}
-    .mobile-details{max-width:465px}
-    .mobile-details div{display:flex;align-items:baseline;gap:18px;padding:17px 0;border-top:1px solid var(--line)}
-    .mobile-details div:last-child{border-bottom:1px solid var(--line)}
-    .mobile-details b{display:block;flex:0 0 8px;color:var(--orange);font-size:17px}
-    .mobile-details span{font-size:14px;line-height:1.5;color:#414348}
-    .note-section{padding-bottom:clamp(100px,10vw,170px)}
-    .note-inner{border-top:2px solid var(--ink);padding-top:27px;display:grid;grid-template-columns:1fr 2fr;gap:60px}
-    .note-inner .small-label{color:var(--orange)}
-    .note-inner p{font-size:clamp(21px,2.4vw,35px);line-height:1.35;letter-spacing:-.035em;max-width:920px;margin:0;font-weight:600}
-    .pricing{padding-block:clamp(80px,9vw,140px);background:var(--white);border-top:1px solid var(--line)}
-    .pricing-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}
-    .pricing-head .small-label{color:var(--orange)}
-    .pricing h2{font-size:clamp(36px,4.4vw,66px);line-height:1.08;letter-spacing:-.06em;margin:17px 0 0}
-    .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .price-card{display:flex;flex-direction:column;min-width:0;padding:clamp(25px,3vw,42px);border:1px solid var(--line);background:var(--paper)}
-    .price-card.featured{border-color:var(--graphite);box-shadow:inset 0 4px 0 var(--graphite)}
-    .price-card h3{font-size:24px;line-height:1.2;letter-spacing:-.04em;margin:0 0 14px}
-    .price-card h3 .star{color:#c98b14;font-size:20px;vertical-align:2px}
-    .price-card .audience{min-height:50px;margin:0 0 30px;color:#616368;font-size:15px;line-height:1.55}
-    .price-card .amount{font-size:clamp(31px,3vw,43px);font-weight:700;letter-spacing:-.055em;line-height:1.1;margin:0 0 27px;white-space:nowrap}
-    .price-card .amount span{font-size:15px;font-weight:500;letter-spacing:0;color:#64666a}
-    .price-card .capacity{border-top:1px solid var(--line);padding-top:22px;margin:0 0 29px;font-size:15px}
-    .price-card .solid-link{justify-content:space-between;margin-top:auto}
-    .pricing-note{font-size:15px;font-style:italic;color:#5d5f63;margin:28px 0 0}
-    .contact{background:#e9e6da;padding-block:clamp(76px,8vw,128px);border-top:1px solid #d7d2c4}
-    .contact-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:end;gap:75px}
-    .contact h2{font-size:clamp(40px,5vw,76px);letter-spacing:-.067em;line-height:1.04;max-width:840px;margin:0}
-    .contact .small-label{display:block;margin-bottom:23px;color:#8f523b}
-    .contact-right p{color:#606167;font-size:15px;line-height:1.7;max-width:390px;margin-bottom:24px}
-    .contact .solid-link{min-width:235px;justify-content:space-between}
-    .contact-direct{display:inline-block;margin-top:17px;font-size:13px;font-weight:600;color:#4d4d4d;text-decoration:underline;text-underline-offset:4px}
-    .contact-direct:hover{color:var(--orange)}
-    .site-footer{background:#e9e6da;border-top:1px solid #d4d2c7}
-    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:90px}
-    .footer-inner .brand{font-size:20px}.footer-inner .brand-mark{width:29px;height:29px}
-    .footer-inner .brand-mark svg{width:21px;height:21px}
-    .footnote{font-size:12px;color:#757578}
-    .footer-links{display:flex;gap:22px;font-size:12px;font-weight:700}
-    .footer-links a:hover{text-decoration:underline}
-    dialog{border:0;padding:0;background:transparent;max-width:min(94vw,670px);width:100%;max-height:90vh;color:var(--ink)}
-    dialog::backdrop{background:#111316c4;backdrop-filter:blur(3px)}
-    .dialog-shell{background:var(--paper);padding:clamp(22px,4vw,46px);max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px #0005}
-    .dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:25px}
-    .dialog-shell h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.05em;margin:12px 0 12px}
-    .dialog-shell .muted{font-size:14px;max-width:510px;margin-bottom:20px}
-    .close{width:35px;height:35px;min-width:35px;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
-    .lead-form{display:grid;grid-template-columns:1fr 1fr;gap:15px 18px;margin-top:8px}
-    .field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:#45474b}
-    .field.wide{grid-column:1/-1}
-    .field input,.field textarea{width:100%;border:1px solid #c8c8c5;background:#fffefa;border-radius:0;padding:12px;min-height:45px;color:var(--ink);font-size:14px}
-    .field textarea{resize:vertical;min-height:100px}
-    .lead-form .submit{grid-column:1/-1;justify-content:space-between;border:0;margin-top:5px}
-    .form-feedback{grid-column:1/-1;font-size:12px;color:var(--graphite);min-height:18px;margin:0}
-    .form-feedback:empty{display:none}
-    .preview{max-width:min(94vw,1280px);width:max-content}
-    .preview .dialog-shell{padding:0;background:white;position:relative;overflow:auto}
-    .preview img{max-width:calc(94vw - 10px);max-height:84vh;width:auto;height:auto;object-fit:contain}
-    .preview .close{position:sticky;top:8px;float:right;margin:8px 8px -43px 0;z-index:3;background:#fff}
-    .preview-caption{padding:10px 16px;background:#f7f6f2;font-size:11px;color:#66676b}
-    @media(max-width:1150px){
-      .hero-grid{grid-template-columns:.82fr 1.18fr;gap:26px}
-      h1{font-size:clamp(42px,5.1vw,61px)}
-      .product-grid{grid-template-columns:.83fr 1.17fr;gap:45px}
-      .mobile-stage{min-height:560px}
-    }
-    @media(max-width:800px){
-      .header-inner{min-height:66px}
-      .menu-btn{display:flex}
-      .nav{display:none;position:absolute;left:0;right:0;top:65px;background:var(--paper);border-bottom:1px solid var(--line);padding:18px var(--pad) 24px;flex-direction:column;align-items:stretch;gap:7px;box-shadow:0 10px 20px #0000000d}
-      .nav.open{display:flex}
-      .nav a:not(.header-cta){padding:9px 0}
-      .header-cta{justify-content:space-between;margin-top:5px}
-      .hero-grid{grid-template-columns:1fr;gap:20px}
-      .hero{padding-top:55px;padding-bottom:75px}
-      .hero-copy{padding-bottom:0}
-      h1{font-size:clamp(43px,9vw,72px);max-width:690px}
-      .hero-sub{max-width:640px}
-      .hero-visual{width:100%;max-width:740px;margin:18px auto 0}
-      .fine-inner{flex-wrap:wrap;justify-content:flex-start;padding-block:24px;gap:12px 0}
-      .fine-inner span{width:50%;padding:0 18px 0 0}
-      .fine-inner span+span{border-left:0;padding-left:0}
-      .intro-grid{grid-template-columns:1fr;gap:22px}
-      .work-row{grid-template-columns:1fr 1.7fr;gap:15px 28px}
-      .work-row p{grid-column:2}
-      .product-grid{grid-template-columns:1fr;gap:42px}
-      .product-admin h2{max-width:700px}
-      .product-admin p{max-width:620px}
-      .product-shot{max-width:860px}
-      .mobile-grid{grid-template-columns:1fr 1fr;gap:30px}
-      .mobile-stage{min-height:445px}
-      .mobile-shot{width:76%;border-width:5px}
-      .mobile-copy h2{font-size:clamp(32px,4.7vw,50px)}
-      .note-inner{grid-template-columns:1fr;gap:25px}
-      .pricing-grid{grid-template-columns:1fr}
-      .price-card .audience{min-height:0}
-      .contact-grid{grid-template-columns:1fr;gap:33px}
-      .contact h2{max-width:800px}
-      .footer-inner{flex-wrap:wrap;padding-block:23px;min-height:0}
-    }
-    @media(max-width:560px){
-      .brand{font-size:20px}.brand-mark{width:31px;height:31px}
-      .hero{padding-top:45px;padding-bottom:63px}
-      .hero-kicker{font-size:10px;margin-bottom:22px}
-      h1{font-size:clamp(41px,10vw,55px);letter-spacing:-.065em;margin-bottom:23px}
-      .hero-sub{font-size:16px}
-      .hero-actions{align-items:stretch}
-      .hero-actions .solid-link,.hero-secondary{justify-content:space-between}
-      .hero-video-control{right:10px;bottom:10px}
-      .fine-inner{gap:11px}
-      .fine-inner span{font-size:11px;flex:1 1 100%;width:100%}
-      .fine-inner span::before{content:"/ ";color:var(--orange)}
-      .intro{padding-top:80px}
-      .intro h2{font-size:clamp(33px,8vw,48px)}
-      .work-row{display:block;padding:28px 0}
-      .work-row .phase{display:block;margin-bottom:10px}
-      .work-row h3{font-size:25px;margin-bottom:12px}
-      .work-row p{font-size:14px}
-      .product-admin{padding-block:75px}
-      .product-admin h2{font-size:43px}
-      .product-admin p{font-size:15px}
-      .product-shot{box-shadow:9px 11px 0 #383b3f}
-      .shot-label{bottom:6px;right:6px;padding:5px 7px;font-size:8px}
-      .mobile-grid{display:flex;flex-direction:column-reverse;align-items:stretch;gap:50px}
-      .mobile-stage{min-height:580px}
-      .mobile-shot{width:min(276px,68%)}
-      .mobile-copy{padding-bottom:0}
-      .mobile-copy h2{font-size:43px}
-      .note-inner{gap:20px}
-      .note-inner p{font-size:26px}
-      .pricing-head{margin-bottom:30px}
-      .price-card{padding:28px}
-      .contact h2{font-size:45px}
-      .lead-form{grid-template-columns:1fr}
-      .field.wide{grid-column:auto}
-      .lead-form .submit,.form-feedback{grid-column:1}
-      .footnote{width:100%}
-    }
-    @media(max-width:680px){
-      .hero-video{aspect-ratio:4/5}
-      .hero-actions .hero-secondary,.hero-foot{display:none}
-      .hero-secondary.mobile-only{display:inline-flex;justify-self:start;margin-top:8px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RutaHoy · Planificación y seguimiento de repartos para flotas propias</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Organizá los repartos de tu distribuidora. Importá pedidos desde Excel, planificá rutas y seguí cada entrega desde la oficina o el celular. Probá RutaHoy gratis por 14 días.">
+<link rel="canonical" href="https://rutahoy.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="RutaHoy · Tus repartos, bajo control.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RutaHoy">
+<meta property="og:url" content="https://rutahoy.com/">
+<meta property="og:description" content="Planificá las rutas de tu flota y seguí las entregas desde un solo lugar.">
+<meta property="og:image" content="https://rutahoy.com/rutahoy/rutahoy.webp">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#inicio" class="brand" aria-label="RutaHoy, inicio">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V7h10M10 3l4 4-4 4M4 18h11l4-4M15 20l4-6 3 6"/></svg></span>
-      <span>Ruta<b>Hoy</b></span>
-    </a>
-    <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav id="nav" class="nav" aria-label="Navegación principal">
-      <a href="#que-hace">Qué resuelve</a>
-      <a href="#administracion">Administración</a>
-      <a href="#repartidores">Repartidores</a>
-      <a href="#precios">Precios</a>
-      <a href="/blog/">Blog</a>
-      <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" class="header-cta" target="_blank" rel="noopener noreferrer" aria-label="Escribir a RutaHoy por WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
-    </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M20.7 11.69a8.77 8.77 0 0 1-13.02 7.74L3 20.85l1.34-4.63A8.77 8.77 0 1 1 20.7 11.69Z"/><path fill="currentColor" stroke="none" d="M8.46 7.07c.37-.16 1.16-.17 1.37.2l.99 2.25c.11.32-.08.56-.38.93l-.57.63c.68 1.28 1.78 2.33 3.23 2.97.2.09.3.1.47-.09l.89-1.13c.18-.22.41-.24.65-.13l2.02.96c.25.13.32.29.29.58-.1 1.48-1.29 2.32-2.73 2.26-2.69-.24-5.64-2.43-7.08-5.46-.63-1.33-.4-3 .85-3.97Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="vehicle" viewBox="0 0 24 24"><path d="M7.5 18.5h8M3.5 18.5h-1v-13H15v13m0-10h4.5l3 5v5h-3m-4.5-5h7.5"/><circle cx="5.5" cy="18.5" r="2.1"/><circle cx="17.5" cy="18.5" r="2.1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.8Q7 3.3 8.5 4.2L20 11q1.5 1 0 2L8.5 19.8Q7 20.7 7 19.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 8.5v7l5.6-3.5Z" stroke-width="1.2" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7.8 5v14m8.4-14v14"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.4"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.4 4.4L19 6.8" stroke-width="2.5"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.8"/><circle cx="19" cy="6" r="2.8"/><path d="M7.8 18h9a3 3 0 0 0 0-6H7.2a3 3 0 0 1 0-6h9"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.4ZM14 3v5.5h5.5M8 12h8m-8 4.3h8M11.4 12v4.3"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5.4" y="2" width="13.2" height="20" rx="2.7"/><path d="M11 18.6h2M9.5 5h5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="13.5" rx="2.3"/><path d="M12 17v3.5m-4 0h8"/></symbol>
+<symbol id="parcel" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19.8 10c0 5.7-7.8 12-7.8 12S4.2 15.7 4.2 10a7.8 7.8 0 1 1 15.6 0Z"/><path d="m9 10 2 2 4-4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.4 15.4 5.6 5.6M7.3 10h5.4M10 7.3v5.4"/></symbol>
+</defs></svg>
+<a href="#contenido" class="skip">Saltar al contenido</a>
+<header class="site-head" id="cabecera">
+ <div class="wrap nav-row">
+  <a class="brand" href="#inicio" aria-label="RutaHoy, inicio"><img src="assets/logo.svg" alt="RutaHoy" width="619" height="117"></a>
+  <nav id="nav" aria-label="Navegación principal">
+   <a href="#que-hace">Cómo funciona</a>
+   <div class="solutions">
+    <button id="solutionBtn" aria-expanded="false" aria-controls="solutionList">Soluciones <svg class="icon i-chev" aria-hidden="true"><use href="#chev"/></svg></button>
+    <div id="solutionList" hidden>
+     <a href="#administracion" data-role="admin"><svg class="icon i-screen" aria-hidden="true"><use href="#screen"/></svg><span>Administración<small>Planificá y seguí los repartos</small></span></a>
+     <a href="#repartidores" data-role="mobile"><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg><span>Repartidores<small>Consultá la ruta en el celular</small></span></a>
+    </div>
+   </div>
+   <a href="#precios">Precios</a>
+   <a href="/blog/">Blog</a>
+   <a class="nav-faq" href="#preguntas">Preguntas frecuentes</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="direct" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer" aria-label="Contactar a RutaHoy por WhatsApp"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+   <button class="button compact" data-demo>Solicitar demo</button>
+   <button class="menu-btn square" type="button" id="menuBtn" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true"><use href="#menu"/></svg><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button>
   </div>
+ </div>
 </header>
-<main>
-  <section class="hero" id="inicio" aria-labelledby="mainTitle">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-kicker small-label">Para distribuidoras con flota propia</div>
-        <h1 id="mainTitle">Organizá tus repartos en minutos.</h1>
-        <p class="hero-sub">Armá las rutas, enviá los pedidos al celular de tus repartidores y seguí cada entrega desde un solo lugar.</p>
-        <div class="hero-actions">
-          <button class="solid-link" type="button" id="openHeroContact">Solicitar una demo <span class="arr" aria-hidden="true">↗</span></button>
-          <a class="hero-secondary" href="#que-hace">Ver cómo funciona <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="hero-foot">Para distribuidoras, mayoristas y empresas con entrega directa.</p>
-      </div>
-      <div class="hero-visual">
-        <figure class="hero-video" id="heroVideo">
-          <picture>
-            <source media="(max-width: 680px)" srcset="rutahoy/rutahoy-movil.webp">
-            <img src="rutahoy/rutahoy.webp" width="1440" height="810" fetchpriority="high" alt="">
-          </picture>
-          <video id="promoVideo" muted autoplay loop playsinline preload="none" aria-describedby="videoDescription"></video>
-          <button class="hero-video-control" id="videoControl" type="button" hidden aria-label="Reproducir video">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M6 3 21 12 6 21Z"/><path class="icon-pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
-          </button>
-          <figcaption id="videoDescription" class="sr-only">Animación ilustrativa: se seleccionan tres clientes y las cantidades de sus pedidos, se calcula y publica la hoja de ruta, y el repartidor la recibe en su celular.</figcaption>
-        </figure>
-        <p class="video-caption">Animación ilustrativa · Datos de ejemplo</p>
-      </div>
-      <a class="hero-secondary mobile-only" href="#que-hace">Ver cómo funciona <span aria-hidden="true">↗</span></a>
+<main id="contenido">
+ <section class="hero" id="inicio" aria-labelledby="titulo">
+  <div class="wrap hero-row">
+   <div class="hero-text">
+    <div class="audience"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Para distribuidoras con flota propia</div>
+    <h1 id="titulo">Tus repartos,<br><em>bajo control.</em></h1>
+    <p>Armá las rutas en minutos, envialas al celular de tus repartidores y seguí cada entrega desde un solo lugar.</p>
+    <div class="actions">
+     <a class="button" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20RutaHoy%20gratis%20por%2014%20d%C3%ADas." target="_blank" rel="noopener noreferrer" aria-label="Probar gratis RutaHoy por WhatsApp">Probar gratis</a>
+     <a class="button outline" id="showVideo" href="#que-hace"><svg class="icon i-watch" aria-hidden="true"><use href="#watch"/></svg> Ver cómo funciona</a>
     </div>
-  </section>
-  <div class="fine-strip"><div class="wrap fine-inner"><span>Recorridos organizados por repartidor</span><span>Estado de cada entrega</span><span>App móvil desde el navegador</span><span>GPS opcional, con autorización</span></div></div>
-  <section id="que-hace" class="intro" aria-labelledby="introTitle">
-    <div class="wrap intro-grid">
-      <span class="section-aside">El trabajo de todos los días</span>
-      <div>
-        <h2 id="introTitle">Una ruta improvisada se paga durante toda la jornada.</h2>
-        <p class="intro-lead">Direcciones repetidas, entregas mal asignadas, llamadas para consultar estados. El sistema pone orden desde que preparás la salida hasta que revisás los resultados.</p>
-      </div>
-    </div>
-  </section>
-  <section class="workflow" aria-label="Qué podés hacer con RutaHoy">
-    <div class="wrap">
-      <div class="work-row"><span class="phase">Antes de salir</span><h3>Definís los recorridos.</h3><p>Organizás las entregas del día, elegís quién las lleva y calculás un orden de paradas sobre el mapa.</p></div>
-      <div class="work-row"><span class="phase">Durante el reparto</span><h3>Cada repartidor tiene su hoja de ruta.</h3><p>Dirección, indicaciones, próxima parada y acceso a la navegación desde el celular.</p></div>
-      <div class="work-row"><span class="phase">Al hacer seguimiento</span><h3>Consultás qué pasó en cada domicilio.</h3><p>Entregas confirmadas, pendientes e incidencias registradas para poder resolverlas.</p></div>
-    </div>
-  </section>
-  <section class="product-admin" id="administracion" aria-labelledby="adminTitle">
-    <div class="wrap product-grid">
-      <div>
-        <span class="small-label">En administración</span>
-        <h2 id="adminTitle">El estado de los repartos, a la vista.</h2>
-        <p>Quien coordina la distribución puede ver las entregas del día, los repartidores asignados y los inconvenientes que necesitan atención.</p>
-        <div class="keyword-list"><span>Asignación de repartidores</span><span>Recorridos sobre el mapa</span><span>Seguimiento de entregas e incidencias</span></div>
-      </div>
-      <button class="product-shot" type="button" data-preview="admin" aria-label="Ampliar captura del panel de administración">
-        <img data-shot="admin" src="assets/admin-prototype.webp" alt="Panel de administración de RutaHoy mostrando el mapa de rutas y el resumen de la jornada" width="1440" height="900" loading="lazy">
-        <span class="shot-label">Ampliar captura ↗</span>
-      </button>
-    </div>
-  </section>
-  <section class="product-mobile" id="repartidores" aria-labelledby="mobileTitle">
-    <div class="wrap mobile-grid">
-      <div class="mobile-stage">
-        <svg class="route-art" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-30 145H160V230H490V410H625" fill="none" stroke="#c9c9c8" stroke-width="4" stroke-dasharray="8 12"/><path d="M-20 470H150V570H365V715" fill="none" stroke="#c9c9c8" stroke-width="4" stroke-dasharray="8 12"/><circle cx="160" cy="230" r="8" fill="#b35d3e"/><circle cx="490" cy="410" r="8" fill="#b35d3e"/><circle cx="150" cy="570" r="8" fill="#b35d3e"/></svg>
-        <button class="mobile-shot" type="button" data-preview="mobile" aria-label="Ampliar captura de la aplicación para repartidores"><img data-shot="mobile" src="assets/mobile-prototype.webp" alt="Vista de la PWA de RutaHoy con mapa, lista de paradas y botón para registrar llegada" width="390" height="844" loading="lazy"></button>
-        <span class="mobile-side-label">Vista móvil · Prototipo</span>
-      </div>
-      <div class="mobile-copy">
-        <span class="small-label">En la calle</span>
-        <h2 id="mobileTitle">La próxima entrega, sin tener que preguntar.</h2>
-        <p>El repartidor abre su ruta desde el navegador del teléfono. Ve lo que falta y registra lo que ocurre en cada destino.</p>
-        <div class="mobile-details"><div><b aria-hidden="true">—</b><span>Paradas y direcciones ordenadas</span></div><div><b aria-hidden="true">—</b><span>Acceso a la navegación de cada destino</span></div><div><b aria-hidden="true">—</b><span>Confirmación de entregas y registro de problemas</span></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="note-section" aria-label="Alcance del sistema">
-    <div class="wrap note-inner"><span class="small-label">Flota propia</span><p>RutaHoy trabaja con los vehículos y repartidores de tu empresa. Vos definís quién sale, qué entrega lleva y qué recorrido hace.</p></div>
-  </section>
-  <section class="pricing" id="precios" aria-labelledby="pricingTitle">
-    <div class="wrap">
-      <div class="pricing-head"><div><span class="small-label">Planes para tu operación</span><h2 id="pricingTitle">Precios claros para salir a repartir.</h2></div></div>
-      <div class="pricing-grid">
-        <article class="price-card">
-          <h3>Inicial</h3>
-          <p class="audience">Para pequeños equipos de reparto</p>
-          <p class="amount">USD 69<span>/mes</span></p>
-          <p class="capacity">Hasta 2 vehículos</p>
-          <a class="solid-link" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Inicial." target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Inicial por WhatsApp">Probar gratis <span class="arr" aria-hidden="true">↗</span></a>
-        </article>
-        <article class="price-card featured">
-          <h3><span class="star" aria-hidden="true">★</span> Profesional</h3>
-          <p class="audience">Para distribuidoras en crecimiento</p>
-          <p class="amount">USD 150<span>/mes</span></p>
-          <p class="capacity">Hasta 5 vehículos</p>
-          <a class="solid-link" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Profesional." target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Profesional por WhatsApp">Probar gratis <span class="arr" aria-hidden="true">↗</span></a>
-        </article>
-        <article class="price-card">
-          <h3>Flota</h3>
-          <p class="audience">Para operaciones de mayor volumen</p>
-          <p class="amount">USD 250<span>/mes</span></p>
-          <p class="capacity">Hasta 10 vehículos</p>
-          <a class="solid-link" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Flota." target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Flota por WhatsApp">Probar gratis <span class="arr" aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <p class="pricing-note">14 días de prueba gratis. Sin tarjeta de crédito. Sin permanencia.</p>
-    </div>
-  </section>
-  <section class="contact" id="contacto" aria-labelledby="contactTitle">
-    <div class="wrap contact-grid">
-      <div><span class="small-label">Conversemos sobre tu operación</span><h2 id="contactTitle">¿Cómo arman hoy las rutas de reparto?</h2></div>
-      <div class="contact-right"><p>Contanos cuántos repartidores salen por día y cómo organizan las entregas. Te mostramos cómo sería ese trabajo en RutaHoy.</p><button class="solid-link" type="button" id="openContact">Solicitar una presentación <span class="arr" aria-hidden="true">↗</span></button><a class="contact-direct" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer">WhatsApp: +54 11 6034-7665 ↗</a></div>
-    </div>
-  </section>
-</main>
-<footer class="site-footer"><div class="wrap footer-inner"><a href="#inicio" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V7h10M10 3l4 4-4 4M4 18h11l4-4M15 20l4-6 3 6"/></svg></span><span>Ruta<b>Hoy</b></span></a><span class="footnote">rutahoy.com · Herramientas para flotas propias. <span id="year"></span></span><div class="footer-links"><a href="#que-hace">El sistema</a><a href="/blog/">Blog</a><a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div></footer>
-<dialog id="contactDialog" aria-label="Solicitar una presentación">
-  <div class="dialog-shell">
-    <div class="dialog-head"><div><span class="small-label" style="color:#a24f31">Consulta comercial</span><h2>Contanos sobre tu reparto.</h2><p class="muted">Completá los datos y abrí la consulta en WhatsApp. El mensaje queda listo para que lo envíes.</p></div><button type="button" class="close" data-close="contactDialog" aria-label="Cerrar">×</button></div>
-    <form id="leadForm" class="lead-form">
-      <label class="field">Tu nombre <input name="nombre" type="text" autocomplete="name" required maxlength="90" placeholder="Nombre y apellido"></label>
-      <label class="field">Correo de trabajo (opcional) <input name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com"></label>
-      <label class="field wide">Empresa <input name="empresa" type="text" autocomplete="organization" required maxlength="120" placeholder="Nombre de la empresa"></label>
-      <label class="field wide">¿Cómo hacen los repartos hoy? <textarea name="mensaje" placeholder="Ej.: tenemos seis vehículos y armamos los recorridos con planillas."></textarea></label>
-      <button type="submit" class="solid-link submit">Continuar en WhatsApp <span class="arr" aria-hidden="true">↗</span></button>
-      <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-    </form>
+    <div class="fine"><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> 14 días gratis <span>·</span> Sin tarjeta de crédito</div>
+   </div>
+   <div class="illustration"><img width="1536" height="1024" fetchpriority="high" src="assets/reparto.webp" alt="Una camioneta de RutaHoy recorre tres puntos de entrega entre el depósito y los comercios del barrio."></div>
   </div>
+ </section>
+ <section class="highlights" aria-label="Funciones principales">
+  <div class="wrap benefits">
+   <div><i><svg class="icon i-file" aria-hidden="true"><use href="#file"/></svg></i><div><h3>Importá desde Excel</h3><p>Usá tus planillas actuales.</p></div></div>
+   <div><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><div><h3>Optimizá las rutas</h3><p>Ordená las paradas del día.</p></div></div>
+   <div><i><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg></i><div><h3>Repartí sin conexión</h3><p>Registrá entregas sin señal.</p></div></div>
+   <div><i><svg class="icon i-pin" aria-hidden="true"><use href="#pin"/></svg></i><div><h3>Seguí cada entrega</h3><p>Detectá y resolvé incidencias.</p></div></div>
+  </div>
+ </section>
+ <section class="walk padded" id="que-hace" aria-labelledby="pasos">
+  <div class="wrap split">
+   <div class="walk-copy">
+    <p class="label">Cómo funciona</p>
+    <h2 id="pasos">Del pedido al celular del repartidor.</h2>
+    <div class="chapters" aria-label="Escenas del video">
+     <button data-start="0" aria-current="step"><i><svg class="icon i-parcel" aria-hidden="true"><use href="#parcel"/></svg></i><span><strong>Cargá los pedidos</strong><span>Importá una planilla o elegí los clientes y las cantidades del día.</span></span></button>
+     <button data-start="5"><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><span><strong>Armá la ruta</strong><span>Asigná el reparto, calculá el recorrido y revisá las paradas en el mapa.</span></span></button>
+     <button data-start="9.6"><i><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg></i><span><strong>Publicá la hoja de ruta</strong><span>Cada repartidor recibe su recorrido en el celular y puede empezar a trabajar.</span></span></button>
+    </div>
+   </div>
+   <figure class="demo" id="demostracion">
+    <div class="player" id="player">
+     <div class="film">
+      <picture><source media="(max-width: 680px)" srcset="rutahoy/rutahoy-movil.webp"><img id="cover" src="rutahoy/rutahoy.webp" loading="lazy" width="1440" height="810" alt="Ejemplo de una hoja de ruta con tres clientes y 26 cajas."></picture>
+      <video muted playsinline loop preload="none" id="promoVideo" aria-describedby="videoDescription" aria-label="Demostración de RutaHoy"></video>
+      <button class="film-toggle" type="button" aria-label="Reproducir video" tabindex="-1"><span><svg class="icon i-play" aria-hidden="true"><use href="#play"/></svg></span></button>
+     </div>
+     <div class="controls">
+      <button id="videoControl" class="square" aria-label="Reproducir video"><svg class="icon i-play" aria-hidden="true"><use href="#play"/></svg><svg class="icon i-pause" aria-hidden="true"><use href="#pause"/></svg></button>
+      <span id="elapsed">0:00</span>
+      <input type="range" min="0" max="17" step=".1" value="0" aria-label="Posición del video" id="seek">
+      <span>0:17</span>
+      <button class="square" id="fullscreen" aria-label="Ampliar video"><svg class="icon i-expand" aria-hidden="true"><use href="#expand"/></svg></button>
+     </div>
+    </div>
+    <figcaption id="videoDescription"><span>Demostración con datos de ejemplo</span><span class="sr-only">Se eligen tres clientes, se calcula el recorrido y se publica la ruta. El repartidor la recibe en el celular.</span></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="product padded" id="equipo" aria-labelledby="teamTitle">
+  <div class="wrap">
+   <div class="center">
+    <p class="label">Soluciones</p>
+    <h2 id="teamTitle">La oficina y la calle, conectadas.</h2>
+    <div role="tablist" aria-label="Elegí una vista del producto" class="tabs">
+     <button id="tabAdmin" role="tab" aria-selected="true" data-role="admin" aria-controls="administracion"><svg class="icon i-screen" aria-hidden="true"><use href="#screen"/></svg> Administración</button>
+     <button id="tabDriver" role="tab" aria-selected="false" data-role="mobile" aria-controls="repartidores" tabindex="-1"><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg> Repartidores</button>
+    </div>
+   </div>
+   <div class="product-row" role="tabpanel" id="administracion" aria-labelledby="tabAdmin">
+    <button class="shot" data-shot="admin" aria-label="Ampliar captura de administración">
+     <img src="assets/admin-prototype.webp" alt="Panel de administración con mapa de rutas, avance del día y actividad de cada repartidor." width="1440" height="900" loading="lazy">
+     <span class="magnify"><svg class="icon i-zoom" aria-hidden="true"><use href="#zoom"/></svg></span>
+    </button>
+    <div class="product-txt">
+     <h3>Sabé qué quedó pendiente y por qué.</h3>
+     <p>Revisá la jornada sin llamar a cada repartidor. Si un comercio estaba cerrado, podés ver el motivo y reprogramar la visita.</p>
+     <ul><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Asigná clientes a cada repartidor.</li><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Revisá las rutas antes de publicarlas.</li><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Consultá entregas, pendientes e incidencias.</li></ul>
+     <button class="link" data-preview="admin"><svg class="icon i-expand" aria-hidden="true"><use href="#expand"/></svg> Ampliar captura</button>
+    </div>
+   </div>
+   <div class="product-row" role="tabpanel" id="repartidores" aria-labelledby="tabDriver" hidden>
+    <button class="shot cellphone" data-shot="mobile" aria-label="Ampliar captura del celular de un repartidor">
+     <svg class="route-art" viewBox="0 0 600 480" fill="none" aria-hidden="true"><path d="M-20 78H65Q85 78 85 98V152Q85 172 105 172H460Q480 172 480 192V277Q480 297 500 297H625M-20 354H144Q164 354 164 374V415Q164 435 184 435H400Q420 435 420 455V500" stroke="#9abffc" stroke-width="3" stroke-dasharray="7 9"/><g fill="#3275ed" stroke="#fff" stroke-width="4"><circle cx="85" cy="135" r="11"/><circle cx="480" cy="246" r="11"/><circle cx="134" cy="354" r="11"/></g></svg>
+     <img src="assets/mobile-prototype.webp" alt="Vista del repartidor con mapa, recorrido, próxima parada y acceso a navegación." width="390" height="844" loading="lazy">
+     <span class="magnify"><svg class="icon i-zoom" aria-hidden="true"><use href="#zoom"/></svg></span>
+    </button>
+    <div class="product-txt">
+     <h3>La próxima parada, siempre a mano.</h3>
+     <p>Desde el navegador del celular, cada repartidor consulta su recorrido y registra lo que pasó en cada domicilio.</p>
+     <ul><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Consultá la dirección y las indicaciones.</li><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Abrí la navegación para llegar al destino.</li><li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Registrá entregas o problemas incluso sin señal. Se sincronizan al volver a tener conexión.</li></ul>
+     <button class="link" data-preview="mobile"><svg class="icon i-expand" aria-hidden="true"><use href="#expand"/></svg> Ampliar captura</button>
+    </div>
+   </div>
+   <p class="note">Capturas ilustrativas del prototipo con datos de ejemplo.</p>
+  </div>
+ </section>
+ <section class="plans padded" id="precios" aria-labelledby="planes">
+  <div class="wrap">
+   <div class="pricing-head">
+    <div><p class="label">Precios</p><h2 id="planes">Un plan para tu flota.</h2></div>
+    <div class="fleet"><label for="quantity">¿Cuántos vehículos usás?</label><div class="counter">
+     <button id="less" class="square" aria-label="Quitar un vehículo"><svg class="icon i-minus" aria-hidden="true"><use href="#minus"/></svg></button>
+     <input id="quantity" value="5" type="number" min="1" max="999" inputmode="numeric" aria-describedby="advice">
+     <button id="more" class="square" aria-label="Agregar un vehículo"><svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></button>
+    </div></div>
+   </div>
+   <div id="advice" role="status" aria-live="polite" class="sr-only">Para 5 vehículos te conviene el plan Profesional.</div>
+   <div id="largeFleet" hidden>Para más de 10 vehículos, <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20consultar%20por%20RutaHoy%20para%20una%20flota%20de%20m%C3%A1s%20de%2010%20veh%C3%ADculos." target="_blank" rel="noopener noreferrer">consultanos por WhatsApp</a>.</div>
+   <div class="plan-grid">
+    <article class="plan" data-vehicles="2">
+    <span class="fit">Para tu flota</span>
+    <h3>Inicial</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 2 vehículos</p>
+    <p class="price"><span>USD</span> 69 <span>/ mes</span></p>
+    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Inicial." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Inicial por WhatsApp">Probar gratis</a>
+   </article>
+<article class="plan active" data-vehicles="5">
+    <span class="fit">Para tu flota</span>
+    <h3>Profesional</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 5 vehículos</p>
+    <p class="price"><span>USD</span> 150 <span>/ mes</span></p>
+    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Profesional." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Profesional por WhatsApp">Probar gratis</a>
+   </article>
+<article class="plan" data-vehicles="10">
+    <span class="fit">Para tu flota</span>
+    <h3>Flota</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 10 vehículos</p>
+    <p class="price"><span>USD</span> 250 <span>/ mes</span></p>
+    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Flota." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Flota por WhatsApp">Probar gratis</a>
+   </article>
+
+   </div>
+   <p class="plan-note">Todos los planes incluyen 14 días de prueba gratis. Sin tarjeta de crédito ni permanencia.</p>
+  </div>
+ </section>
+ <section id="preguntas" class="faq padded" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+   <div><h2 id="faq-title">Preguntas frecuentes.</h2><p>¿Te quedó alguna duda?</p><a class="link" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Escribinos por WhatsApp</a></div>
+   <div class="questions">
+    <details><summary>¿Puedo usar la planilla de Excel que ya tengo? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Sí. Podés importar pedidos desde una planilla y revisar las filas con datos incompletos antes de planificar. Si recibís un pedido por teléfono o WhatsApp, también podés cargarlo a mano.</p></details>
+    <details><summary>¿Necesito un sistema de gestión para empezar? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Podés trabajar directamente en RutaHoy con tus clientes, vehículos y repartidores. Para preparar las primeras rutas no necesitás conectar un ERP ni contar con un equipo de sistemas.</p></details>
+    <details><summary>¿Qué pasa si un repartidor se queda sin señal? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Si abrió su recorrido con conexión y ya descargó los datos, puede consultarlo y registrar visitas sin señal. Los cambios quedan en el celular hasta que se sincronizan y el sistema los confirma.</p></details>
+    <details><summary>¿Es obligatorio compartir la ubicación? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>El GPS es opcional y requiere autorización. Para conocer el estado de una entrega podés consultar lo que registró el repartidor una vez que se sincronizó.</p></details>
+    <details><summary>¿Cómo funciona la prueba gratis? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Elegí el plan según tu flota y pedí la prueba por WhatsApp. Tenés 14 días para probar RutaHoy sin tarjeta de crédito y sin compromiso de permanencia.</p></details>
+   </div>
+  </div>
+ </section>
+ <section class="contact" id="contacto" aria-labelledby="cont-title">
+  <div class="wrap contact-content"><div><h2 id="cont-title">¿Cómo armás tus rutas hoy?</h2><p>Contanos cómo trabajás y te mostramos RutaHoy con un ejemplo para tu flota.</p></div>
+   <button class="button light" data-demo>Solicitar una demo</button></div>
+ </section>
+</main>
+<footer><div class="wrap footer-row">
+ <a href="#inicio" class="brand" aria-label="RutaHoy, volver al inicio"><img src="assets/logo.svg" alt="RutaHoy" width="619" height="117"></a>
+ <span>© <span id="year">2026</span> RutaHoy</span>
+ <div><a href="#que-hace">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas frecuentes</a><a href="/blog/">Blog</a><a class="direct" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> +54 11 6034-7665</a></div>
+</div></footer>
+<dialog id="contactDialog" aria-labelledby="contactTitle">
+ <div class="dialog-content">
+  <button class="square close" data-close aria-label="Cerrar"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button>
+  <p class="label">Demo de RutaHoy</p><h2 id="contactTitle">Conozcamos tu reparto.</h2>
+  <p class="sub">Prepará tu consulta y revisala en WhatsApp antes de enviarla.</p>
+  <form id="leadForm">
+   <label>Tu nombre<input autofocus name="nombre" autocomplete="name" maxlength="90" required pattern=".*\S.*" placeholder="Nombre y apellido"></label>
+   <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120" required pattern=".*\S.*" placeholder="Nombre de tu distribuidora"></label>
+   <label>Correo de trabajo <small>(opcional)</small><input type="email" name="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com"></label>
+   <label>¿Cómo organizás las entregas? <small>(opcional)</small><textarea name="mensaje" rows="3" maxlength="600" placeholder="Tenemos 4 camionetas y planificamos con Excel."></textarea></label>
+   <button type="submit" class="button"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Continuar en WhatsApp</button>
+   <p id="feedback" role="status"></p>
+  </form>
+ </div>
 </dialog>
-<dialog id="previewDialog" class="preview" aria-label="Captura ampliada"><div class="dialog-shell"><button class="close" type="button" data-close="previewDialog" aria-label="Cerrar captura">×</button><img id="previewImage" alt="Captura ampliada del producto" width="1440" height="900"><div id="previewCaption" class="preview-caption">Vista del prototipo · Datos de ejemplo</div></div></dialog>
-<script>
-(()=>{
-  'use strict';
-  const admin=document.querySelector('[data-shot="admin"]').src;
-  const mobile=document.querySelector('[data-shot="mobile"]').src;
-  const videoWrap=document.getElementById('heroVideo');
-  const video=document.getElementById('promoVideo');
-  const videoControl=document.getElementById('videoControl');
-  const mobileVideo=window.matchMedia('(max-width: 680px)');
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const saveData=Boolean(navigator.connection?.saveData);
-  let videoInView=!('IntersectionObserver' in window);
-  let userPaused=false;
-  let userStarted=false;
-  let videoAsset='';
-  const updateVideoControl=()=>{
-    const playing=!video.paused && !video.ended;
-    videoControl.classList.toggle('is-playing',playing);
-    videoControl.setAttribute('aria-label',playing?'Pausar video':'Reproducir video');
-  };
-  const syncVideo=()=>{
-    const shouldPlay=videoInView && !document.hidden && !userPaused && (userStarted || (!reducedMotion.matches && !saveData));
-    if(!shouldPlay){video.pause();updateVideoControl();return}
-    if(video.getAttribute('src')!==videoAsset+'.mp4')video.src=videoAsset+'.mp4';
-    video.play().catch(updateVideoControl);
-    updateVideoControl();
-  };
-  const selectVideo=()=>{
-    const asset='rutahoy/'+(mobileVideo.matches?'rutahoy-movil':'rutahoy');
-    if(asset===videoAsset)return;
-    video.pause();
-    if(videoAsset){video.removeAttribute('src');video.load()}
-    videoAsset=asset;
-    video.poster=asset+'.webp';
-    videoWrap.classList.remove('has-frame');
-    syncVideo();
-  };
-  video.muted=true;
-  videoControl.hidden=false;
-  video.addEventListener('loadeddata',()=>videoWrap.classList.add('has-frame'));
-  video.addEventListener('playing',updateVideoControl);
-  video.addEventListener('pause',updateVideoControl);
-  videoControl.addEventListener('click',()=>{
-    if(video.paused){userPaused=false;userStarted=true}
-    else userPaused=true;
-    syncVideo();
-  });
-  mobileVideo.addEventListener('change',selectVideo);
-  reducedMotion.addEventListener('change',syncVideo);
-  document.addEventListener('visibilitychange',syncVideo);
-  selectVideo();
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(([entry])=>{videoInView=entry.isIntersecting;syncVideo()},{threshold:.25}).observe(videoWrap);
-  }else{
-    const checkVideoVisibility=()=>{const rect=videoWrap.getBoundingClientRect();videoInView=rect.bottom>0&&rect.top<innerHeight;syncVideo()};
-    addEventListener('scroll',checkVideoVisibility,{passive:true});
-    addEventListener('resize',checkVideoVisibility);
-    checkVideoVisibility();
-  }
-  document.getElementById('year').textContent='© '+new Date().getFullYear();
-  const menu=document.getElementById('menuBtn'), nav=document.getElementById('nav');
-  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
-  document.querySelectorAll('#openContact,#openHeroContact').forEach(button=>button.addEventListener('click',()=>document.getElementById('contactDialog').showModal()));
-  document.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>{
-    const d=document.getElementById('previewDialog'),isAdmin=b.dataset.preview==='admin',im=document.getElementById('previewImage');
-    im.src=isAdmin?admin:mobile;im.alt=isAdmin?'Captura ampliada del panel de administración':'Captura ampliada de la PWA para repartidores';
-    im.width=isAdmin?1440:390;im.height=isAdmin?900:844;
-    document.getElementById('previewCaption').textContent=(isAdmin?'Administración':'Repartidores')+' · Vista ilustrativa con datos de ejemplo';
-    d.showModal();
-  }));
-  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).close()));
-  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-  // El formulario no almacena ni envía datos al servidor: prepara un mensaje de WhatsApp.
-  document.getElementById('leadForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const form=e.currentTarget;
-    if(!form.reportValidity())return;
-    const data=new FormData(form);
-    const nombre=String(data.get('nombre')||'').trim();
-    const empresa=String(data.get('empresa')||'').trim();
-    const email=String(data.get('email')||'').trim();
-    const mensaje=String(data.get('mensaje')||'').trim();
-    const lines=[
-      'Hola, quisiera conocer RutaHoy y solicitar una presentación.',
-      '',
-      'Nombre: '+nombre,
-      'Empresa: '+empresa,
-      ...(email?['Correo: '+email]:[]),
-      ...(mensaje?['','Cómo organizamos los repartos: '+mensaje]:[])
-    ];
-    const url='https://wa.me/541160347665?text='+encodeURIComponent(lines.join('\n'));
-    const link=document.createElement('a');
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    document.getElementById('formFeedback').textContent='Se abrió WhatsApp con la consulta preparada. Revisá el mensaje y presioná Enviar.';
-  });
-})();
-</script>
-</body>
-</html>
+<dialog id="preview" aria-label="Captura del producto ampliada"><div class="preview-shell"><div class="dialog-bar"><span id="previewTitle"></span><button data-close class="square" aria-label="Cerrar imagen"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button></div><div class="zoom-body"><img id="big" alt=""></div></div></dialog>
+<dialog id="bigVideo" aria-label="Video ampliado"><div class="preview-shell"><div class="dialog-bar"><span>RutaHoy en acción</span><button data-close class="square" aria-label="Cerrar video ampliado"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button></div><div id="videoSlot"></div></div></dialog>
+<script src="site.js"></script>
+</body></html>
