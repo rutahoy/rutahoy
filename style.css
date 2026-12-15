@@ -137,19 +137,15 @@ h1 em{color:var(--blue);font-style:normal}
 .note{text-align:left}
 .plans{background:#101e38;color:white}
 .plans .label{color:#89b9ff}
-.pricing-head,.fleet,.counter,.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pricing-head,.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .pricing-head{align-items:flex-end}
-.fleet{gap:14px}
-.counter{gap:5px;border:1px solid #486183;border-radius:12px;padding:3px;background:#1c2d49}
-.counter .square:hover:not(:disabled){background:#354763}
-.counter input{font:700 1.16rem DM,sans-serif;appearance:textfield;-moz-appearance:textfield;width:40px;text-align:center;color:white;background:none;border:none}
-.counter input::-webkit-inner-spin-button,.counter input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-block:48px 25px}
 .plan{padding:clamp(23px,2.3vw,37px);border-radius:20px;background:#1a2a46;border:1px solid #354967;display:flex;flex-direction:column;align-items:start;position:relative;transition:background .2s,color .2s}
 .plan h3{font-size:1.65rem}
 .plan .cap{display:flex;gap:9px;align-items:center;margin:11px 0 24px;color:#d4dff2}
 .price{font-size:clamp(2.55rem,3.8vw,3.7rem);line-height:1.15;font-weight:700;letter-spacing:-.06em;display:flex;align-items:baseline;gap:8px}
 .price span{font-size:1rem;letter-spacing:-.015em;font-weight:400}
+.extra-vehicle{margin-top:8px;color:#d4dff2}
 .plan .button{min-height:48px;font-size:1rem;width:100%;margin-top:29px;background:transparent;border:1px solid #657591;box-shadow:none}
 .plan .button:hover{background:#304363}
 .plan.active{background:#fff;color:var(--ink);border-color:#fff}
@@ -157,9 +153,7 @@ h1 em{color:var(--blue);font-style:normal}
 .plan.active .button{background:var(--blue);border-color:var(--blue);color:white}
 .plan.active .button:hover{background:#1254d7}
 .fit{background:var(--blue);color:white;position:absolute;top:-15px;padding:6px 14px;border-radius:24px;font-size:.85rem;font-weight:700;line-height:1.3}
-.plan:not(.active) .fit{display:none}
-#largeFleet{margin-top:25px;color:#dae9ff;text-align:right}
-#largeFleet a{text-decoration:underline}
+.plan.active .extra-vehicle{color:var(--muted)}
 .plan-note{text-align:center;color:#c4d1e4;font-size:.98rem}
 .faq-grid{align-items:start}
 .faq p{margin-bottom:1px}
@@ -238,7 +232,7 @@ body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16
  .product-row{grid-template-columns:1.15fr 1fr;gap:28px}
  .shot.cellphone{aspect-ratio:1.08}
  .plan-grid{gap:14px}.plan .cap{font-size:.95rem}
- .pricing-head{gap:16px}.fleet{flex-direction:column;align-items:start;gap:6px}
+ .pricing-head{gap:16px}
  .faq-grid{grid-template-columns:1fr 1.4fr;gap:40px}
  .footer-row{flex-wrap:wrap}.footer-row>div{width:100%;margin:0}
 }
@@ -269,8 +263,7 @@ body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16
  .shot.cellphone{height:450px;aspect-ratio:auto}
  .product-txt h3{font-size:2rem}.product-txt p{font-size:1.04rem}
  .product-txt ul{gap:10px;margin-bottom:14px}
- .pricing-head{align-items:start;flex-direction:column;gap:28px}.fleet{flex-direction:row;align-items:center;gap:26px}
- #largeFleet{text-align:left}
+ .pricing-head{align-items:start;flex-direction:column;gap:28px}
  .plan-grid{grid-template-columns:1fr;gap:27px;margin-top:37px}
  .plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:27px}
  .plan h3{font-size:1.45rem}.plan .cap{margin:7px 0 0}
@@ -310,8 +303,7 @@ body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16
  .product-row{margin-top:28px}.product-txt h3{font-size:1.86rem}
  .product-txt p{margin-top:13px}.magnify{right:8px;bottom:8px;width:37px;height:37px}
  .note{margin-top:12px}
- .fleet{justify-content:space-between;gap:9px;width:100%}.fleet label{font-size:.96rem}
- .counter{gap:0}.counter input{width:34px}.plan{padding:25px 19px 18px;gap:0 8px}
+ .plan{padding:25px 19px 18px;gap:0 8px}
  .plan .price{font-size:2rem;gap:5px}.price span{font-size:.875rem}.plan .cap{font-size:.88rem;gap:6px}.plan .cap .icon{width:18px}
  .plan .button{min-height:46px}.plan-note{font-size:.95rem}.plan h3{font-size:1.35rem}
  summary{font-size:1.05rem}.questions p{font-size:1rem!important;padding-right:4px}

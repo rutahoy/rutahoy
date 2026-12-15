@@ -138,22 +138,6 @@
  big.tabIndex=0;big.setAttribute('role','button');big.setAttribute('aria-label','Cambiar el tamaño de la captura');
  on(big,'click',zoomShot);on(big,'keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoomShot()}});
  on(zoom,'close',()=>{big.removeAttribute('src');big.setAttribute('aria-pressed','false')});
- // Selector de plan por capacidad, sin cargos estimados ni extrapolaciones.
- const qty=id('quantity'),plans=all('.plan');
- const clamp=value=>Math.max(1,Math.min(999,Math.trunc(Number(value))||1));
- function updatePlan(value,write=true){
-  const n=clamp(value);
-  if(write)qty.value=String(n);
-  const match=plans.find(plan=>Number(plan.dataset.vehicles)>=n);
-  for(const plan of plans)plan.classList.toggle('active',plan===match);
-  id('less').disabled=n===1;id('more').disabled=n===999;
-  id('largeFleet').hidden=!!match;
-  id('advice').textContent=match?'Para '+n+(n===1?' vehículo':' vehículos')+' te conviene el plan '+match.querySelector('h3').textContent+'.':'Consultanos por una flota de más de 10 vehículos.';
- }
- on(qty,'input',()=>{if(qty.value!=='')updatePlan(qty.value,false)});
- on(qty,'change',()=>updatePlan(qty.value));
- on(id('less'),'click',()=>updatePlan(clamp(qty.value)-1));
- on(id('more'),'click',()=>updatePlan(clamp(qty.value)+1));updatePlan(qty.value);
  // Un solo reproductor. El MP4 se asigna al entrar en pantalla o al pedirlo.
  const versions=['rutahoy/rutahoy.mp4','rutahoy/rutahoy-movil.mp4'];
  const compactVideo=mq('(max-width:680px)');
