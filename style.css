@@ -69,7 +69,7 @@ nav a:hover,.solutions>button:hover,.solutions>button[aria-expanded=true],.foote
 .hero-text{position:relative;z-index:1;width:54%}
 .audience{display:inline-flex;align-items:center;gap:9px;color:#1859ce;font-weight:700;letter-spacing:-.012em;font-size:.92rem;line-height:1.35;background:#eef5ff;border-radius:99px;padding:8px 15px;margin-bottom:25px}
 .audience .icon{width:20px;height:20px;stroke-width:1.85}
-h1{font-size:clamp(3.7rem,5vw,5rem);line-height:1.01;letter-spacing:-.055em;margin-left:-.048em}
+h1{font-size:clamp(3.5rem,4.6vw,4.65rem);line-height:1.01;letter-spacing:-.055em;margin-left:-.048em}
 h1 em{color:var(--blue);font-style:normal}
 .hero-text>p{font-size:clamp(1.15rem,1.5vw,1.385rem);line-height:1.52;max-width:min(24em,95%);letter-spacing:-.024em;margin:24px 0 32px;color:var(--muted);text-wrap:pretty}
 .hero-text>.hero-detail{font-size:1.04rem;line-height:1.48;max-width:33em;margin-top:-18px;margin-bottom:27px;color:#364862}
@@ -83,6 +83,7 @@ h1 em{color:var(--blue);font-style:normal}
 .fine .icon{width:18px;height:18px;color:#1a66ed}
 .illustration{width:64%;position:absolute;left:54%;top:50%;transform:translateY(-50%);z-index:0;pointer-events:none}
 .illustration img{width:100%;mask-image:linear-gradient(to right,transparent 0%,black 10%,black 96%,transparent 100%),linear-gradient(to bottom,transparent 0%,black 12%,black 87%,transparent 100%);mask-composite:intersect}
+.product-proof img{mask:none;border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 54px -28px #142b4d60,0 5px 16px #142b4d14;background:white}
 .highlights{position:relative;background:var(--bg);padding-block:clamp(70px,7vw,108px)}
 .section-intro{max-width:760px;margin-bottom:32px}
 .section-intro h2{max-width:22ch}
@@ -219,6 +220,7 @@ form .button{margin-top:4px}
 #videoSlot .player{border:0;border-radius:0;box-shadow:none}
 body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16/9;margin-bottom:52px}
 @media(min-width:1550px){.illustration{left:54%;width:64%}}
+@media(min-width:851px){.illustration.product-proof{left:52%;width:48%}}
 @media(max-width:1190px){
  :root{--edge:5%;--nav:77px}
  .benefits>div{padding:21px}
@@ -236,7 +238,7 @@ body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16
 @media(max-width:1010px){
  :root{--edge:4.6%}
  .hero-row{min-height:510px;padding-block:55px}
- h1{font-size:6.4vw}.hero-text>p{font-size:1.09rem}
+ h1{font-size:clamp(3.5rem,5.6vw,3.8rem)}.hero-text>p{font-size:1.09rem}
  .illustration{width:64%;left:47%}
  .actions{gap:9px}.actions .button,.actions .button:first-child{padding-inline:16px;font-size:.96rem;min-height:51px}
  .nav-actions{gap:14px}.nav-actions .direct span{display:none}
