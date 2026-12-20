@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RutaHoy | Gestión de repartos y rutas para distribuidoras</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Organizá las rutas de reparto, aprovechá mejor tu flota y controlá las entregas. RutaHoy para distribuidoras con vehículos propios. Implementación asistida.">
+<meta name="description" content="Organizá recorridos y controlá entregas sin cambiar tu sistema de gestión. Demo gratuita y piloto de 30 días con implementación personalizada para distribuidoras.">
 <link rel="canonical" href="https://rutahoy.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="RutaHoy | Gestión de repartos y rutas para distribuidoras">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RutaHoy">
 <meta property="og:url" content="https://rutahoy.com/">
-<meta property="og:description" content="Organizá las rutas de reparto, aprovechá mejor tu flota y controlá las entregas. Implementación asistida para distribuidoras con vehículos propios.">
+<meta property="og:description" content="Organizá recorridos y controlá entregas sin cambiar tu sistema de gestión. Demo gratuita y piloto de 30 días con implementación personalizada.">
 <meta property="og:image" content="https://rutahoy.com/rutahoy/rutahoy.webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -57,7 +57,7 @@
    <a class="nav-faq" href="#preguntas">Preguntas frecuentes</a>
   </nav>
   <div class="nav-actions">
-   <a class="direct" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer" aria-label="Contactar a RutaHoy por WhatsApp"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+   <a class="direct" href="https://wa.me/541160347665?text=Hola%20Mauro%2C%20quiero%20conocer%20RutaHoy%20y%20coordinar%20una%20demo%20para%20mi%20distribuidora." target="_blank" rel="noopener noreferrer" aria-label="Contactar a RutaHoy por WhatsApp"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
    <button class="button compact" data-demo>Solicitar demo</button>
    <button class="menu-btn square" type="button" id="menuBtn" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true"><use href="#menu"/></svg><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button>
   </div>
@@ -67,37 +67,43 @@
  <section class="hero" id="inicio" aria-labelledby="titulo">
   <div class="wrap hero-row">
    <div class="hero-text">
-    <div class="audience"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Para distribuidoras con flota propia</div>
-    <h1 id="titulo">Hacé más entregas <em>con los vehículos que ya tenés.</em></h1>
-    <p>Organizá tus repartos, aprovechá mejor cada recorrido y controlá qué pedidos llegaron a tus clientes.</p>
-    <p class="hero-detail">RutaHoy es un sistema para distribuidoras con flota propia. Nosotros cargamos tus clientes desde Excel y te ayudamos a empezar, sin cambiar tu sistema de gestión.</p>
+    <div class="audience"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Software de gestión de repartos para distribuidoras</div>
+    <h1 id="titulo">Organizá mejor tus repartos <em>sin cambiar tu sistema de gestión.</em></h1>
+    <p>Planificá recorridos, aprovechá mejor tus vehículos y controlá cada entrega desde un mismo lugar.</p>
+    <p class="hero-detail">Probá RutaHoy durante 30 días con tus propios repartos. Nosotros nos encargamos de la implementación.</p>
     <div class="actions">
-     <a class="button" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy%20y%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20con%20los%20repartos%20de%20mi%20distribuidora." target="_blank" rel="noopener noreferrer">Probá RutaHoy con tus propios repartos</a>
+     <button class="button" type="button" data-demo>Agendar una demo gratuita</button>
      <a class="button outline" id="showVideo" href="#que-hace"><svg class="icon i-watch" aria-hidden="true"><use href="#watch"/></svg> Ver cómo funciona</a>
     </div>
-    <div class="fine"><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> Implementación inicial asistida, incluída</div>
+    <div class="fine"><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg> 20 minutos · Sin compromiso · Atención personalizada</div>
    </div>
-   <div class="illustration"><img width="1536" height="1024" fetchpriority="high" src="assets/reparto.webp" alt="Una camioneta de RutaHoy recorre tres puntos de entrega entre el depósito y los comercios del barrio."></div>
+   <div class="hero-shot"><img width="1440" height="810" fetchpriority="high" src="rutahoy/rutahoy.webp" alt="Demostración de RutaHoy: planificación de un recorrido con datos de ejemplo."><span>RutaHoy en acción · datos de ejemplo</span></div>
   </div>
  </section>
  <section class="problems padded" aria-labelledby="problems-title">
   <div class="wrap">
    <div class="section-intro">
     <p class="label">El día a día de la distribución</p>
-    <h2 id="problems-title">¿Tus repartos están frenando el crecimiento de tu negocio?</h2>
+    <h2 id="problems-title">Menos tiempo armando rutas. Más claridad durante el reparto.</h2>
    </div>
    <div class="problem-grid">
-    <article class="problem-card"><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><h3>Rutas improvisadas</h3><p>Cuando los recorridos se organizan manualmente, podés terminar recorriendo kilómetros innecesarios y desaprovechando tus vehículos.</p></article>
-    <article class="problem-card"><i><svg class="icon i-pin" aria-hidden="true"><use href="#pin"/></svg></i><h3>Entregas sin seguimiento</h3><p>Si no sabés qué pedidos llegaron y cuáles siguen pendientes, responder consultas y resolver reclamos se vuelve más difícil.</p></article>
-    <article class="problem-card"><i><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg></i><h3>Problemas que se descubren tarde</h3><p>Rechazos, clientes ausentes y entregas fallidas necesitan registrarse para que puedas actuar y evitar que se repitan.</p></article>
+    <article class="problem-card"><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><h3>Horas preparando hojas de ruta</h3><p>Importá clientes y pedidos desde Excel, organizá recorridos y asigná vehículos desde un mismo lugar para evitar vueltas innecesarias.</p></article>
+    <article class="problem-card"><i><svg class="icon i-pin" aria-hidden="true"><use href="#pin"/></svg></i><h3>Llamadas para saber qué se entregó</h3><p>Consultá las entregas confirmadas y pendientes a medida que los repartidores registran y sincronizan sus visitas.</p></article>
+    <article class="problem-card"><i><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg></i><h3>Información entre Excel, papel y WhatsApp</h3><p>Registrá rechazos, comercios cerrados y otros problemas en cada visita para saber qué pasó y resolverlo a tiempo.</p></article>
    </div>
+  </div>
+ </section>
+ <section class="personal-demo padded" aria-labelledby="personal-title">
+  <div class="wrap personal-row">
+   <div><p class="label">Demo con tu operación</p><h2 id="personal-title">Te mostramos RutaHoy con los repartos de tu distribuidora.</h2></div>
+   <div><p>Contanos cómo organizás tus recorridos actualmente. Podemos analizar uno de tus repartos habituales y mostrarte cómo lo organizarías utilizando RutaHoy.</p><p>No necesitás cambiar de sistema ni contratar nada para conocerlo. Si querés, podés compartir una planilla anonimizada con destinos para preparar la demo; no hace falta enviarla antes de coordinar la reunión.</p><button class="button" type="button" data-demo data-intent="analisis">Quiero analizar mis repartos</button></div>
   </div>
  </section>
  <section class="highlights" aria-labelledby="benefits-title">
   <div class="wrap">
    <div class="section-intro benefits-intro">
     <p class="label">Lo que cambia en tu operación</p>
-    <h2 id="benefits-title">Una distribución mejor organizada te permite hacer crecer tu negocio.</h2>
+    <h2 id="benefits-title">Organizá la operación con la flota que ya tenés.</h2>
    </div>
    <div class="benefits">
     <div><i><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg></i><h3>Aprovechá mejor tu flota.</h3><p>Organizá recorridos más eficientes y utilizá mejor los vehículos disponibles.</p></div>
@@ -113,10 +119,10 @@
     <p class="label">Cómo funciona</p>
     <h2 id="pasos">De la planilla al reparto, en pocos pasos.</h2>
     <div class="chapters" aria-label="Pasos para organizar un reparto">
-     <button data-start="0" aria-current="step"><i><svg class="icon i-parcel" aria-hidden="true"><use href="#parcel"/></svg></i><span><strong>Importá tus entregas.</strong><span>Cargá los datos de tus clientes y pedidos desde Excel.</span></span></button>
-     <button data-start="5"><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><span><strong>Organizá las rutas.</strong><span>Distribuí las visitas entre tus vehículos y planificá los recorridos.</span></span></button>
-     <button data-start="9.6"><i><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg></i><span><strong>Tus conductores salen a repartir.</strong><span>Acceden a su hoja de ruta desde el celular, sin instalar nada.</span></span></button>
-     <div class="chapter-static"><i><svg class="icon i-pin" aria-hidden="true"><use href="#pin"/></svg></i><span><strong>Controlá las entregas.</strong><span>Consultá confirmaciones, pendientes e incidencias a medida que se sincronizan.</span></span></div>
+     <button data-start="0" aria-current="step"><i><svg class="icon i-parcel" aria-hidden="true"><use href="#parcel"/></svg></i><span><strong>1. Importá tus clientes y pedidos.</strong><span>Cargá los datos desde Excel.</span></span></button>
+     <button data-start="5"><i><svg class="icon i-route" aria-hidden="true"><use href="#route"/></svg></i><span><strong>2. Organizá recorridos y vehículos.</strong><span>Distribuí las visitas y planificá cada ruta.</span></span></button>
+     <button data-start="9.6"><i><svg class="icon i-phone" aria-hidden="true"><use href="#phone"/></svg></i><span><strong>3. Enviá la hoja de ruta al celular.</strong><span>Tus repartidores acceden desde el navegador.</span></span></button>
+     <div class="chapter-static"><i><svg class="icon i-pin" aria-hidden="true"><use href="#pin"/></svg></i><span><strong>4. Controlá entregas e incidencias.</strong><span>Consultá confirmaciones y pendientes a medida que se sincronizan.</span></span></div>
     </div>
    </div>
    <figure class="demo" id="demostracion">
@@ -138,26 +144,31 @@
    </figure>
   </div>
  </section>
- <section class="onboarding padded" aria-labelledby="onboarding-title">
+ <section class="onboarding padded" id="piloto" aria-labelledby="onboarding-title">
   <div class="wrap onboarding-row">
    <div>
-    <p class="label">Implementación asistida</p>
-    <h2 id="onboarding-title">Nosotros lo dejamos listo para que empieces a repartir.</h2>
-    <p class="onboarding-sub">No necesitás configurar todo desde cero ni cambiar tu sistema administrativo.</p>
-    <a class="button" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy%20y%20ver%20c%C3%B3mo%20funcionar%C3%ADa%20con%20los%20repartos%20de%20mi%20distribuidora." target="_blank" rel="noopener noreferrer">Quiero probarlo con mis repartos</a>
+    <p class="label">Programa piloto</p>
+    <h2 id="onboarding-title">Implementamos RutaHoy junto a tu equipo.</h2>
+    <p class="onboarding-sub">Estamos seleccionando tres distribuidoras para acompañarlas personalmente en la organización de sus repartos. Los cupos corresponden a nuestra capacidad de implementación directa.</p>
+    <button class="button" type="button" data-demo data-intent="piloto">Solicitar una implementación gratuita</button>
    </div>
    <div>
     <ul class="onboarding-list">
      <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Importamos tus clientes desde Excel.</li>
      <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Configuramos tus vehículos y conductores.</li>
      <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Te ayudamos a preparar las primeras rutas.</li>
-     <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Te mostramos cómo utilizar RutaHoy.</li>
-     <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Te acompañamos durante la puesta en marcha.</li>
+     <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Capacitamos y acompañamos a tu equipo.</li>
+     <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Podés empezar con uno o dos vehículos.</li>
+     <li><svg class="icon i-check" aria-hidden="true"><use href="#check"/></svg>Podemos reunirnos en Zona Sur del GBA, previa coordinación.</li>
     </ul>
-    <p class="onboarding-note">Implementación inicial incluída, sin costo adicional.</p>
+    <p class="onboarding-note">30 días gratis · Implementación sin costo · Sin obligación de contratar.</p>
    </div>
   </div>
  </section>
+ <section class="pilot-steps padded" aria-labelledby="pilot-steps-title"><div class="wrap">
+  <p class="label">Así empezamos</p><h2 id="pilot-steps-title">Probalo con tus repartos reales.</h2>
+  <ol><li><strong>1. Conocemos tu operación.</strong><span>Coordinamos una reunión y vemos cómo organizás los repartos.</span></li><li><strong>2. Lo ponemos en marcha.</strong><span>Configuramos RutaHoy y preparamos juntos los primeros recorridos.</span></li><li><strong>3. Evaluamos juntos.</strong><span>Probás el sistema durante 30 días y revisamos los resultados.</span></li></ol>
+ </div></section>
  <section class="product padded" id="equipo" aria-labelledby="teamTitle">
   <div class="wrap">
    <div class="center">
@@ -196,6 +207,10 @@
    <p class="note">Capturas ilustrativas del prototipo con datos de ejemplo.</p>
   </div>
  </section>
+ <section class="founder padded" aria-labelledby="founder-title"><div class="wrap founder-row">
+  <div><p class="label">Quién te acompaña</p><h2 id="founder-title">Hablemos de tu operación, de persona a persona.</h2></div>
+  <div><p>Soy Mauro Ponce, fundador y desarrollador de RutaHoy. Mi objetivo es ayudar a las distribuidoras a simplificar su operación de reparto. Durante la implementación vas a contar directamente conmigo para configurar el sistema, resolver dudas y adaptarlo a tu forma de trabajar.</p><p>Desarrollo argentino · Atención directa · Reuniones presenciales en Zona Sur del GBA, previa coordinación.</p><button class="button" type="button" data-demo>Agendar una demo gratuita</button></div>
+ </div></section>
  <section class="plans padded" id="precios" aria-labelledby="planes">
   <div class="wrap">
    <div class="pricing-head">
@@ -204,65 +219,74 @@
    <div class="plan-grid">
     <article class="plan">
     <h3>Inicial</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 2 vehículos</p>
-    <p class="price">60.000<span>/ mes</span></p>
+    <p class="price">$60.000<span>ARS / mes</span></p>
     <p class="extra-vehicle">&nbsp;</p>
-    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Inicial." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Inicial por WhatsApp">Probar gratis</a>
+    <button type="button" data-demo class="button">Consultar en una demo</button>
    </article>
     <article class="plan active">
     <span class="fit">Recomendado</span>
     <h3>Crecimiento</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 5 vehículos</p>
-    <p class="price">120.000<span>/ mes</span></p>
+    <p class="price">$120.000<span>ARS / mes</span></p>
     <p class="extra-vehicle">&nbsp;</p>
-    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Crecimiento." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Crecimiento por WhatsApp">Probar gratis</a>
+    <button type="button" data-demo class="button">Consultar en una demo</button>
    </article>
     <article class="plan">
     <h3>Flota</h3><p class="cap"><svg class="icon i-vehicle" aria-hidden="true"><use href="#vehicle"/></svg> Hasta 10 vehículos</p>
-    <p class="price">200.000 <span>/ mes</span></p>
-    <p class="extra-vehicle">+ 25.000 por vehículo extra / mes</p>
-    <a href="https://wa.me/541160347665?text=Hola%2C%20quiero%20probar%20gratis%20RutaHoy%20con%20el%20plan%20Flota." class="button" target="_blank" rel="noopener noreferrer" aria-label="Probar gratis el plan Flota por WhatsApp">Probar gratis</a>
+    <p class="price">$200.000 <span>ARS / mes</span></p>
+    <p class="extra-vehicle">+ $25.000 ARS por vehículo extra / mes</p>
+    <button type="button" data-demo class="button">Consultar en una demo</button>
    </article>
 
    </div>
-   <p class="plan-note">Probá RutaHoy durante 14 días con tus propios repartos. Te ayudamos a configurar tu primera ruta, sin costo ni compromiso.</p>
+   <p class="plan-note">Precios mensuales en pesos argentinos. Si participás del piloto, los primeros 30 días son gratis y solo empezás a pagar si decidís continuar.</p>
   </div>
  </section>
  <section id="preguntas" class="faq padded" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
-   <div><h2 id="faq-title">Preguntas frecuentes.</h2><p>¿Te quedó alguna duda?</p><a class="link" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Escribinos por WhatsApp</a></div>
+   <div><h2 id="faq-title">Preguntas frecuentes.</h2><p>¿Te quedó alguna duda?</p><a class="link" href="https://wa.me/541160347665?text=Hola%20Mauro%2C%20quiero%20conocer%20RutaHoy%20y%20coordinar%20una%20demo%20para%20mi%20distribuidora." target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Escribinos por WhatsApp</a></div>
    <div class="questions">
     <details><summary>¿Puedo usar la planilla de Excel que ya tengo? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Sí. Podés importar pedidos desde una planilla y revisar las filas con datos incompletos antes de planificar. Si recibís un pedido por teléfono o WhatsApp, también podés cargarlo a mano.</p></details>
-    <details><summary>¿Necesito un sistema de gestión para empezar? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Podés trabajar directamente en RutaHoy con tus clientes, vehículos y repartidores. Para preparar las primeras rutas no necesitás conectar un ERP ni contar con un equipo de sistemas.</p></details>
+    <details><summary>¿Necesito cambiar mi sistema de gestión? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>No. RutaHoy se ocupa de planificar recorridos y seguir entregas; podés seguir usando tu sistema administrativo actual. Para comenzar, importamos los datos necesarios desde Excel.</p></details>
+    <details><summary>¿Mis repartidores necesitan instalar una aplicación? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>No. Abren su hoja de ruta desde el navegador del celular, sin instalar una aplicación.</p></details>
+    <details><summary>¿Puedo comenzar con uno o dos vehículos? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Sí. Podemos probar RutaHoy con una parte de la flota antes de extenderlo al resto de la operación.</p></details>
+    <details><summary>¿Quién se encarga de configurar el sistema? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Mauro, fundador de RutaHoy, te acompaña en la importación de clientes, configuración de vehículos y repartidores, preparación de las primeras rutas y capacitación del equipo.</p></details>
+    <details><summary>¿Cómo funciona el piloto gratuito de 30 días? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Primero coordinamos una reunión para conocer tu operación. Si tu distribuidora es seleccionada, configuramos RutaHoy sin costo y lo probás 30 días con repartos reales. No necesitás tarjeta ni asumís una obligación de contratación.</p></details>
+    <details><summary>¿Puedo recibir asistencia presencial? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>En Zona Sur del Gran Buenos Aires podemos coordinar una implementación presencial. Para otras zonas, el acompañamiento es remoto.</p></details>
+    <details><summary>¿Qué pasa cuando termina la prueba? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Revisamos juntos cómo funcionó. Si querés continuar, elegís el plan mensual según tu flota. Si no, no tenés obligación de contratar.</p></details>
     <details><summary>¿Qué pasa si un repartidor se queda sin señal? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Si abrió su recorrido con conexión y ya descargó los datos, puede consultarlo y registrar visitas sin señal. Los cambios quedan en el celular hasta que se sincronizan y el sistema los confirma.</p></details>
     <details><summary>¿Es obligatorio compartir la ubicación? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>El GPS es opcional y requiere autorización. Para conocer el estado de una entrega podés consultar lo que registró el repartidor una vez que se sincronizó.</p></details>
-    <details><summary>¿Cómo funciona la prueba gratis? <svg class="icon i-plus" aria-hidden="true"><use href="#plus"/></svg></summary><p>Elegí el plan según tu flota y pedí la prueba por WhatsApp. Tenés 14 días para probar RutaHoy sin tarjeta de crédito y sin compromiso de permanencia.</p></details>
    </div>
   </div>
  </section>
  <section class="contact" id="contacto" aria-labelledby="cont-title">
-  <div class="wrap contact-content"><div><h2 id="cont-title">¿Cómo armás tus rutas hoy?</h2><p>Contanos cómo trabajás y te mostramos RutaHoy con un ejemplo para tu flota.</p></div>
-   <button class="button light" data-demo>Quiero organizar mejor mis repartos</button></div>
+  <div class="wrap contact-content"><div><h2 id="cont-title">Conversemos sobre tus repartos.</h2><p>Solicitá una demo de 20 minutos. Después coordinamos día y horario por WhatsApp.</p></div>
+   <button class="button light" data-demo>Agendar una demo gratuita</button></div>
  </section>
 </main>
 <footer><div class="wrap footer-row">
  <a href="#inicio" class="brand" aria-label="RutaHoy, volver al inicio"><img src="assets/logo.svg" alt="RutaHoy" width="619" height="117"></a>
  <span>© <span id="year">2026</span> RutaHoy</span>
- <div><a href="#que-hace">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas frecuentes</a><a href="/blog/">Blog</a><a class="direct" href="https://wa.me/541160347665?text=Hola%2C%20quiero%20conocer%20RutaHoy" target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> +54 11 6034-7665</a></div>
+ <div><a href="#que-hace">Cómo funciona</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas frecuentes</a><a href="/blog/">Blog</a><a class="direct" href="https://wa.me/541160347665?text=Hola%20Mauro%2C%20quiero%20conocer%20RutaHoy%20y%20coordinar%20una%20demo%20para%20mi%20distribuidora." target="_blank" rel="noopener noreferrer"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> +54 11 6034-7665</a></div>
 </div></footer>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
  <div class="dialog-content">
   <button class="square close" data-close aria-label="Cerrar"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button>
-  <p class="label">Demo de RutaHoy</p><h2 id="contactTitle">Conozcamos tu reparto.</h2>
-  <p class="sub">Prepará tu consulta y revisala en WhatsApp antes de enviarla.</p>
+  <p class="label">Demo de RutaHoy</p><h2 id="contactTitle">Coordinemos una demo.</h2>
+  <p class="sub">Completá tus datos para preparar el mensaje. La reunión se coordina después de enviarlo por WhatsApp.</p>
   <form id="leadForm">
    <label>Tu nombre<input autofocus name="nombre" autocomplete="name" maxlength="90" required pattern=".*\S.*" placeholder="Nombre y apellido"></label>
    <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120" required pattern=".*\S.*" placeholder="Nombre de tu distribuidora"></label>
+   <label>WhatsApp o teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" maxlength="30" required pattern="[+0-9 ()-]{7,30}" placeholder="11 1234 5678"></label>
+   <label>Cantidad aproximada de vehículos<input type="number" name="vehiculos" min="1" max="999" inputmode="numeric" required placeholder="Por ejemplo, 5"></label>
    <label>Correo de trabajo <small>(opcional)</small><input type="email" name="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com"></label>
    <label>¿Cómo organizás las entregas? <small>(opcional)</small><textarea name="mensaje" rows="3" maxlength="600" placeholder="Tenemos 4 camionetas y planificamos con Excel."></textarea></label>
-   <button type="submit" class="button"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Continuar en WhatsApp</button>
+   <button type="submit" class="button"><svg class="icon i-wa" aria-hidden="true"><use href="#wa"/></svg> Solicitar demo por WhatsApp</button>
+   <a class="direct form-direct" href="https://wa.me/541160347665?text=Hola%20Mauro%2C%20quiero%20conocer%20RutaHoy%20y%20coordinar%20una%20demo%20para%20mi%20distribuidora." target="_blank" rel="noopener noreferrer">Prefiero escribir directamente por WhatsApp</a>
    <p id="feedback" role="status"></p>
   </form>
  </div>
 </dialog>
+<div class="mobile-cta"><button class="button compact" type="button" data-demo>Agendar demo gratuita</button></div>
 <dialog id="preview" aria-label="Captura del producto ampliada"><div class="preview-shell"><div class="dialog-bar"><span id="previewTitle"></span><button data-close class="square" aria-label="Cerrar imagen"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button></div><div class="zoom-body"><img id="big" alt=""></div></div></dialog>
 <dialog id="bigVideo" aria-label="Video ampliado"><div class="preview-shell"><div class="dialog-bar"><span>RutaHoy en acción</span><button data-close class="square" aria-label="Cerrar video ampliado"><svg class="icon i-x" aria-hidden="true"><use href="#x"/></svg></button></div><div id="videoSlot"></div></div></dialog>
 <script src="site.js"></script>

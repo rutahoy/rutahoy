@@ -7,6 +7,17 @@
  const narrow=mq('(max-width:850px)');
  const reduced=mq('(prefers-reduced-motion: reduce)');
  const moveTo=el=>el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+ // Eventos sin datos personales. Se entregan a una capa de analítica solo si ya existe.
+ const isLanding=!!id('promoVideo');
+ const params=new URLSearchParams(location.search);
+ const attribution=Object.fromEntries(['utm_source','utm_medium','utm_campaign'].filter(k=>/^[a-z0-9_-]{1,80}$/i.test(params.get(k)||'')).map(k=>[k,params.get(k)]));
+ function track(event,detail={}){
+  if(!isLanding)return;
+  const payload={event,...attribution,...detail};
+  document.dispatchEvent(new CustomEvent('rutahoy:analytics',{detail:payload}));
+  if(Array.isArray(window.dataLayer))window.dataLayer.push(payload);
+ }
+ track('landing_view');
  id('year').textContent=new Date().getFullYear();
  const menuBtn=id('menuBtn'),nav=id('nav'),subBtn=id('solutionBtn'),choices=id('solutionList');
  function solutions(show){
@@ -78,20 +89,34 @@
  all('[data-close]').forEach(b=>on(b,'click',()=>b.closest('dialog').close()));
  // Los datos solo se incorporan a un enlace de WhatsApp al confirmar.
  const form=id('leadForm'),feedback=id('feedback');
- all('[data-demo]').forEach(b=>on(b,'click',()=>{feedback.textContent='';id('contactDialog').showModal()}));
- on(form,'input',()=>{feedback.textContent=''});
+ let demoIntent='general';
+ all('[data-demo]').forEach(b=>on(b,'click',()=>{
+  demoIntent=b.dataset.intent||'general';
+  track('demo_request_click',{intent:demoIntent});
+  feedback.textContent='';
+  id('contactDialog').showModal();
+ }));
+ all('a[href^="https://wa.me/"]').forEach(a=>on(a,'click',()=>track('whatsapp_click',{placement:a.closest('form')?'form':'page'})));
+ on(form,'input',()=>{feedback.textContent='';form.elements.telefono?.setCustomValidity('')});
  on(form,'submit',e=>{
   e.preventDefault();
+  const phone=form.elements.telefono;
+  if(phone)phone.setCustomValidity((phone.value.match(/\d/g)||[]).length>=7?'':'Ingresá un teléfono con al menos 7 números.');
   if(!form.reportValidity())return;
   const data=new FormData(form),value=name=>String(data.get(name)||'').trim();
-  const lines=['Hola, me gustaría solicitar una demo de RutaHoy.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa')];
+  const lines=['Hola Mauro, quiero conocer RutaHoy y coordinar una demo para mi distribuidora.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa')];
+  if(demoIntent==='piloto')lines.push('Me interesa el piloto de 30 días.');
+  if(demoIntent==='analisis')lines.push('Me interesa analizar uno de nuestros repartos.');
+  if(value('telefono'))lines.push('WhatsApp o teléfono: '+value('telefono'));
+  if(value('vehiculos'))lines.push('Vehículos: '+value('vehiculos'));
   if(value('email'))lines.push('Correo: '+value('email'));
   if(value('mensaje'))lines.push('','Así organizamos los repartos: '+value('mensaje'));
   const a=document.createElement('a');
   a.href='https://wa.me/541160347665?text='+encodeURIComponent(lines.join('\n'));
   a.target='_blank';a.rel='noopener noreferrer';a.textContent='Volver a abrir WhatsApp';
-  feedback.textContent='Revisá el mensaje en WhatsApp y tocá Enviar para completar la consulta. ';
+  feedback.textContent='Tu mensaje está preparado. Revisalo en WhatsApp y tocá Enviar para solicitar la demo. Luego coordinamos día y horario. ';
   feedback.appendChild(a);a.click();
+  track('demo_whatsapp_handoff',{intent:demoIntent});
  });
  if(standaloneArticle)return;
  // Las dos vistas utilizan las capturas originales, sin redibujarlas.
@@ -198,6 +223,7 @@
  on(film,'loadedmetadata',seek);
  on(film,'loadeddata',()=>{player.classList.add('loaded');paint()});
  for(const type of ['play','pause','playing','timeupdate','seeked','ended'])on(film,type,paint);
+ on(film,'play',()=>track('video_play'));
  on(film,'error',()=>{
   failed=true;player.classList.remove('loaded');
   let a=id('videoLink');
