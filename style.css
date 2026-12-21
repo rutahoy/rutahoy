@@ -73,6 +73,8 @@ h1{font-size:clamp(3.7rem,5vw,5rem);line-height:1.01;letter-spacing:-.055em;marg
 h1 em{color:var(--blue);font-style:normal}
 .hero-text>p{font-size:clamp(1.15rem,1.5vw,1.385rem);line-height:1.52;max-width:min(24em,95%);letter-spacing:-.024em;margin:24px 0 32px;color:var(--muted);text-wrap:pretty}
 .hero-text>.hero-detail{font-size:1.04rem;line-height:1.48;max-width:31em;margin-top:-18px;margin-bottom:27px;color:#183c79;font-weight:700}
+.scenarios{background:#fff}
+.scenarios .section-intro h2{max-width:24ch}
 .actions,.fine{display:flex;align-items:center;gap:14px}
 .actions .button:first-child{padding-inline:24px}
 .hero .actions{flex-wrap:wrap;gap:10px}
@@ -342,7 +344,11 @@ body:has(#bigVideo[open]) .demo::before{content:"";display:block;aspect-ratio:16
  .fine{margin-top:14px;font-size:.85rem;gap:6px}
  .hero-shot{width:100%;margin:28px auto 0}
  .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;z-index:45;padding:9px max(5.4%,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid var(--line);box-shadow:0 -4px 15px #112f5a12}
- .mobile-cta .button{width:100%}
+ .mobile-cta{display:flex;align-items:center;gap:10px}
+ .mobile-cta .button{flex:1}
+ .mobile-wa{display:grid;place-items:center;width:50px;min-height:45px;border:1px solid var(--line);border-radius:10px;color:#108759;background:#fff}
+ .mobile-wa .icon{width:24px;height:24px}
+ .mobile-wa:hover{background:#f1faf6}
  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
  body:has(dialog[open]) .mobile-cta{display:none}
  .plan .price{font-size:1.9rem}

@@ -97,20 +97,14 @@
   id('contactDialog').showModal();
  }));
  all('a[href^="https://wa.me/"]').forEach(a=>on(a,'click',()=>track('whatsapp_click',{placement:a.closest('form')?'form':'page'})));
- on(form,'input',()=>{feedback.textContent='';form.elements.telefono?.setCustomValidity('')});
+ on(form,'input',()=>{feedback.textContent=''});
  on(form,'submit',e=>{
   e.preventDefault();
-  const phone=form.elements.telefono;
-  if(phone)phone.setCustomValidity((phone.value.match(/\d/g)||[]).length>=7?'':'Ingresá un teléfono con al menos 7 números.');
   if(!form.reportValidity())return;
   const data=new FormData(form),value=name=>String(data.get(name)||'').trim();
-  const lines=['Hola Mauro, quiero conocer RutaHoy y coordinar una demo para mi distribuidora.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa')];
+  const lines=['Hola Mauro, quiero conocer RutaHoy y coordinar una demo para mi distribuidora.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa'),'Vehículos aproximados: '+value('vehiculos')];
   if(demoIntent==='piloto')lines.push('Me interesa el piloto de 30 días.');
   if(demoIntent==='analisis')lines.push('Me interesa analizar uno de nuestros repartos.');
-  if(value('telefono'))lines.push('WhatsApp o teléfono: '+value('telefono'));
-  if(value('vehiculos'))lines.push('Vehículos: '+value('vehiculos'));
-  if(value('email'))lines.push('Correo: '+value('email'));
-  if(value('mensaje'))lines.push('','Así organizamos los repartos: '+value('mensaje'));
   const a=document.createElement('a');
   a.href='https://wa.me/541160347665?text='+encodeURIComponent(lines.join('\n'));
   a.target='_blank';a.rel='noopener noreferrer';a.textContent='Volver a abrir WhatsApp';
