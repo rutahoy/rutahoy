@@ -1,5 +1,40 @@
 (()=>{
  'use strict';
+ if(document.body.classList.contains('landing-v2')){
+  const menuBtn=document.getElementById('menuBtn');
+  const nav=document.getElementById('nav');
+  const closeMenu=()=>{
+   nav.classList.remove('open');
+   menuBtn.setAttribute('aria-expanded','false');
+   menuBtn.setAttribute('aria-label','Abrir menú');
+   menuBtn.querySelector('.menu-lines').textContent='☰';
+  };
+  menuBtn.addEventListener('click',()=>{
+   const open=!nav.classList.contains('open');
+   nav.classList.toggle('open',open);
+   menuBtn.setAttribute('aria-expanded',String(open));
+   menuBtn.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+   menuBtn.querySelector('.menu-lines').textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu()});
+  document.addEventListener('click',event=>{if(!event.target.closest('#cabecera'))closeMenu()});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();menuBtn.focus()}});
+  window.matchMedia('(min-width: 901px)').addEventListener('change',closeMenu);
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const preview=document.getElementById('preview');
+  const big=document.getElementById('big');
+  document.querySelectorAll('[data-shot]').forEach(button=>button.addEventListener('click',()=>{
+   const original=button.querySelector('img');
+   big.src=original.src;
+   big.alt=original.alt;
+   document.getElementById('previewTitle').textContent=button.dataset.shot==='admin'?'Administración':'Vista del repartidor';
+   preview.showModal();
+  }));
+  preview.querySelector('[data-close]').addEventListener('click',()=>preview.close());
+  preview.addEventListener('click',event=>{if(event.target===preview)preview.close()});
+  preview.addEventListener('close',()=>big.removeAttribute('src'));
+  return;
+ }
  const id=s=>document.getElementById(s);
  const all=s=>[...document.querySelectorAll(s)];
  const on=(el,type,handler)=>el.addEventListener(type,handler);
@@ -102,7 +137,7 @@
   e.preventDefault();
   if(!form.reportValidity())return;
   const data=new FormData(form),value=name=>String(data.get(name)||'').trim();
-  const lines=['Hola Mauro, quiero conocer RutaHoy y coordinar una demo para mi distribuidora.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa'),'Vehículos aproximados: '+value('vehiculos')];
+  const lines=['Hola, me interesa conocer RutaHoy y coordinar una demo para mi distribuidora.','','Nombre: '+value('nombre'),'Empresa: '+value('empresa'),'Vehículos aproximados: '+value('vehiculos')];
   if(demoIntent==='piloto')lines.push('Me interesa el piloto de 30 días.');
   if(demoIntent==='analisis')lines.push('Me interesa analizar uno de nuestros repartos.');
   const a=document.createElement('a');
